@@ -284,10 +284,7 @@
         </main>
     </div>
 
-    <footer class="footer">
-        <img src="{{ asset('images/logo-2.jpeg') }}" alt="Logo MainYuk!">
-        <p>Main lebih seru bersama MainYuk!</p>
-    </footer>
+    @include('partials.footer')
 
     <script>
     const ID_BOOKING = @json($booking -> id_booking);
@@ -526,7 +523,6 @@
 
     function startAutoPoll() {
         if (pollTimer) clearInterval(pollTimer);
-        // BuatQris rate limit api_check_status = 1x / 20 detik; poll aman tiap 25 detik.
         pollTimer = setInterval(() => {
             if (document.visibilityState === "visible") {
                 checkStatus(true);
